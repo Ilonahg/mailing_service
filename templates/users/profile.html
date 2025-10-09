@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Профиль</h2>
+
+{% if user_obj.avatar %}
+  <img src="{{ user_obj.avatar.url }}" width="120"><br>
+{% endif %}
+
+<p><strong>Email:</strong> {{ user_obj.email }}</p>
+<p><strong>Телефон:</strong> {{ user_obj.phone }}</p>
+<p><strong>Страна:</strong> {{ user_obj.country }}</p>
+
+<a href="{% url 'users:profile_edit' %}">Редактировать профиль</a>
+{% endblock %}

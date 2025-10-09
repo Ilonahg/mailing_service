@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Сообщения</h2>
+
+<a href="{% url 'mailing:message_create' %}">➕ Создать сообщение</a>
+<hr>
+
+<ul>
+{% for message in object_list %}
+    <li>
+        <strong>{{ message.subject }}</strong><br>
+        {{ message.body|truncatechars:100 }}<br>
+        <a href="{% url 'mailing:message_edit' message.pk %}">✏️ Редактировать</a> |
+        <a href="{% url 'mailing:message_delete' message.pk %}">🗑️ Удалить</a>
+    </li>
+{% empty %}
+    <p>Пока нет сообщений.</p>
+{% endfor %}
+</ul>
+{% endblock %}

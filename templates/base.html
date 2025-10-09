@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Mailing Service</title>
+</head>
+<body>
+<nav>
+    {% if user.is_authenticated %}
+        <p>Привет, {{ user.email }}!</p>
+        <a href="{% url 'users:logout' %}">Выйти</a>
+    {% else %}
+        <a href="{% url 'users:login' %}">Вход</a> |
+        <a href="{% url 'users:register' %}">Регистрация</a>
+    {% endif %}
+</nav>
+
+<hr>
+
+{% block content %}
+{% endblock %}
+</body>
+</html>

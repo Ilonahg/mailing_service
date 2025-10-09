@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Рассылки</h2>
+
+<a href="{% url 'mailing:mailing_create' %}">➕ Создать рассылку</a>
+<hr>
+
+<ul>
+{% for mailing in object_list %}
+    <li>
+        <strong>Рассылка #{{ mailing.id }}</strong><br>
+        Статус: {{ mailing.get_status_display }}<br>
+        Время: {{ mailing.start_time }} — {{ mailing.end_time }}<br>
+        Сообщение: {{ mailing.message.subject }}<br>
+        Клиенты:
+        {% for client in mailing.clients.all %}
+            {{ client.full_name }}{% if not forloop.last %}, {% endif %}
+        {% endfor %}
+        <br>
+        <a href="{% url 'mailing:mailing_edit' mailing.pk %}">✏️ Редактировать</a> |
+        <a href="{% url 'mailing:mailing_delete' mailing.pk %}">🗑️ Удалить</a>
+        <a href="{% url 'mailing:mailing_start' mailing.pk %}">🚀 Запустить</a>
+    </li>
+{% empty %}
+    <p>Пока нет рассылок.</p>
+{% endfor %}
+</ul>
+{% endblock %}
