@@ -1,0 +1,39 @@
+ {% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="max-width: 900px; margin: 30px auto; font-family: Arial, sans-serif;">
+    <h2 style="text-align: center; margin-bottom: 20px;">
+        📊 Статистика рассылок
+    </h2>
+
+    {% if stats %}
+    <table style="width: 100%; border-collapse: collapse; text-align: center;">
+        <thead>
+            <tr style="background-color: #4a90e2; color: white;">
+                <th style="padding: 10px; border: 1px solid #ccc;">Рассылка</th>
+                <th style="padding: 10px; border: 1px solid #ccc;">Всего попыток</th>
+                <th style="padding: 10px; border: 1px solid #ccc;">Успешно</th>
+                <th style="padding: 10px; border: 1px solid #ccc;">Неудачно</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for item in stats %}
+            <tr style="background-color: {% cycle '#f9f9f9' 'white' %};">
+                <td style="padding: 10px; border: 1px solid #ccc;">{{ item.mailing }}</td>
+                <td style="padding: 10px; border: 1px solid #ccc;">{{ item.total }}</td>
+                <td style="padding: 10px; border: 1px solid #ccc; color: green; font-weight: bold;">
+                    {{ item.success }}
+                </td>
+                <td style="padding: 10px; border: 1px solid #ccc; color: red; font-weight: bold;">
+                    {{ item.failed }}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+        <p style="text-align:center; margin-top:20px;">Пока нет данных для отображения.</p>
+    {% endif %}
+</div>
+{% endblock %}

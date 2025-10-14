@@ -16,6 +16,13 @@ class Client(models.Model):
     def __str__(self):
         return self.full_name
 
+    class Meta:
+        permissions = [
+            ("view_all_clients", "Может просматривать всех клиентов"),
+        ]
+        verbose_name = "Клиент"
+        verbose_name_plural = "Клиенты"
+
 
 class Message(models.Model):
     """Сообщение для рассылки"""
@@ -29,6 +36,13 @@ class Message(models.Model):
 
     def __str__(self):
         return self.subject
+
+    class Meta:
+        permissions = [
+            ("view_all_messages", "Может просматривать все сообщения"),
+        ]
+        verbose_name = "Сообщение"
+        verbose_name_plural = "Сообщения"
 
 
 class Mailing(models.Model):
@@ -53,6 +67,14 @@ class Mailing(models.Model):
     def __str__(self):
         return f"Рассылка №{self.id} ({self.status})"
 
+    class Meta:
+        permissions = [
+            ("view_all_mailings", "Может просматривать все рассылки"),
+            ("disable_mailings", "Может отключать рассылки пользователей"),
+        ]
+        verbose_name = "Рассылка"
+        verbose_name_plural = "Рассылки"
+
 
 class MailAttempt(models.Model):
     """Попытка отправки письма"""
@@ -68,3 +90,7 @@ class MailAttempt(models.Model):
 
     def __str__(self):
         return f"{self.mailing} — {self.status} ({self.attempt_time})"
+
+    class Meta:
+        verbose_name = "Попытка отправки"
+        verbose_name_plural = "Попытки отправок"

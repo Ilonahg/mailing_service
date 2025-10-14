@@ -31,6 +31,7 @@ class UserManager(BaseUserManager):
 
 
 class User(AbstractUser):
+    """Пользователь с авторизацией по email"""
     username = None
     email = models.EmailField(_('email address'), unique=True)
     avatar = models.ImageField(upload_to='avatars/', blank=True, null=True)
@@ -45,3 +46,10 @@ class User(AbstractUser):
     def __str__(self):
         return self.email
 
+    class Meta:
+        verbose_name = "Пользователь"
+        verbose_name_plural = "Пользователи"
+        permissions = [
+            ("view_all_users", "Может просматривать всех пользователей"),
+            ("block_users", "Может блокировать пользователей"),
+        ]

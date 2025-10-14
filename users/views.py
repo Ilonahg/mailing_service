@@ -1,35 +1,14 @@
-from django.views.generic import CreateView
+from django.views.generic import CreateView, DetailView, UpdateView
 from django.urls import reverse_lazy
-from .models import User
-from django import forms
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.views.generic import DetailView, UpdateView
-
-
-class RegisterForm(forms.ModelForm):
-    password1 = forms.CharField(label='Пароль', widget=forms.PasswordInput)
-    password2 = forms.CharField(label='Подтверждение пароля', widget=forms.PasswordInput)
-
-    class Meta:
-        model = User
-        fields = ['email', 'avatar', 'phone', 'country']
-
-    def clean_password2(self):
-        password1 = self.cleaned_data.get('password1')
-        password2 = self.cleaned_data.get('password2')
-        if password1 and password2 and password1 != password2:
-            raise forms.ValidationError('Пароли не совпадают')
-        return password2
-
-    def save(self, commit=True):
-        user = super().save(commit=False)
-        user.set_password(self.cleaned_data['password1'])
-        if commit:
-            user.save()
-        return user
+from .models import User
+from .forms import RegisterForm, ProfileUpdateForm
 
 
 class RegisterView(CreateView):
+    """
+    Регистрация нового пользователя
+    """
     model = User
     form_class = RegisterForm
     template_name = 'users/register.html'
@@ -37,6 +16,9 @@ class RegisterView(CreateView):
 
 
 class ProfileView(LoginRequiredMixin, DetailView):
+    """
+    Просмотр профиля текущего пользователя
+    """
     model = User
     template_name = 'users/profile.html'
     context_object_name = 'user_obj'
@@ -46,8 +28,11 @@ class ProfileView(LoginRequiredMixin, DetailView):
 
 
 class ProfileUpdateView(LoginRequiredMixin, UpdateView):
+    """
+    Редактирование профиля текущего пользователя
+    """
     model = User
-    fields = ['avatar', 'phone', 'country']
+    form_class = ProfileUpdateForm
     template_name = 'users/profile_edit.html'
     success_url = reverse_lazy('users:profile')
 

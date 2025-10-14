@@ -1,11 +1,11 @@
 from django.urls import reverse_lazy
 from django.views.generic import ListView, CreateView, UpdateView, DeleteView
 from django.contrib.auth.mixins import LoginRequiredMixin
-from .models import Client, Message, Mailing
-from django.shortcuts import redirect
+from django.shortcuts import redirect, render
+from .models import Client, Message, Mailing, MailAttempt
+from .forms import ClientForm, MessageForm, MailingForm
 from .services import send_mailing
-from django.shortcuts import render
-from .models import Mailing, MailAttempt
+
 
 # ---------- КЛИЕНТЫ ----------
 
@@ -19,7 +19,7 @@ class ClientListView(LoginRequiredMixin, ListView):
 
 class ClientCreateView(LoginRequiredMixin, CreateView):
     model = Client
-    fields = ['email', 'full_name', 'comment']
+    form_class = ClientForm
     template_name = 'mailing/client_form.html'
     success_url = reverse_lazy('mailing:client_list')
 
@@ -30,7 +30,7 @@ class ClientCreateView(LoginRequiredMixin, CreateView):
 
 class ClientUpdateView(LoginRequiredMixin, UpdateView):
     model = Client
-    fields = ['email', 'full_name', 'comment']
+    form_class = ClientForm
     template_name = 'mailing/client_form.html'
     success_url = reverse_lazy('mailing:client_list')
 
@@ -53,7 +53,7 @@ class MessageListView(LoginRequiredMixin, ListView):
 
 class MessageCreateView(LoginRequiredMixin, CreateView):
     model = Message
-    fields = ['subject', 'body']
+    form_class = MessageForm
     template_name = 'mailing/message_form.html'
     success_url = reverse_lazy('mailing:message_list')
 
@@ -64,7 +64,7 @@ class MessageCreateView(LoginRequiredMixin, CreateView):
 
 class MessageUpdateView(LoginRequiredMixin, UpdateView):
     model = Message
-    fields = ['subject', 'body']
+    form_class = MessageForm
     template_name = 'mailing/message_form.html'
     success_url = reverse_lazy('mailing:message_list')
 
@@ -87,7 +87,7 @@ class MailingListView(LoginRequiredMixin, ListView):
 
 class MailingCreateView(LoginRequiredMixin, CreateView):
     model = Mailing
-    fields = ['start_time', 'end_time', 'status', 'message', 'clients']
+    form_class = MailingForm
     template_name = 'mailing/mailing_form.html'
     success_url = reverse_lazy('mailing:mailing_list')
 
@@ -98,7 +98,7 @@ class MailingCreateView(LoginRequiredMixin, CreateView):
 
 class MailingUpdateView(LoginRequiredMixin, UpdateView):
     model = Mailing
-    fields = ['start_time', 'end_time', 'status', 'message', 'clients']
+    form_class = MailingForm
     template_name = 'mailing/mailing_form.html'
     success_url = reverse_lazy('mailing:mailing_list')
 
@@ -108,6 +108,8 @@ class MailingDeleteView(LoginRequiredMixin, DeleteView):
     template_name = 'mailing/mailing_confirm_delete.html'
     success_url = reverse_lazy('mailing:mailing_list')
 
+
+# ---------- ПРОЧЕЕ ----------
 
 def start_mailing(request, pk):
     mailing = Mailing.objects.get(pk=pk, owner=request.user)
