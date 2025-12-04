@@ -1,51 +1,56 @@
- 💌 Mailing Service (Курсовая работа Skypro)
+ 💌 Mailing Service (Skypro Course Project)
 
-Проект на Django для создания и управления email-рассылками.
-Пользователь может регистрироваться, добавлять клиентов, создавать сообщения, запускать рассылки и смотреть статистику с кэшированием.
+A Django-based project for creating and managing email newsletters.
+Users can register, add clients, compose messages, schedule mailings, and view cached delivery statistics.
 
-🚀 Основные возможности
+🚀 Key Features
 
-🔐 Регистрация и вход по email
+🔐 Email-based registration and login
+👥 Client management (CRUD)
+💬 Message creation and editing
+🕓 Scheduling and running mailings
+📊 Delivery statistics with caching
+🧑‍💼 “Managers” group with special permissions
+⚙️ Django admin panel
+🧾 Access control — users see only their own objects
 
-👥 Управление клиентами (CRUD)
+⚙️ Installation & Setup
 
-💬 Создание и редактирование сообщений
+1️⃣ Clone the repository
 
-🕓 Планирование и запуск рассылок
+git clone https://github.com/Ilonahg/my-portfolio-projects
+cd course_work2
 
-📊 Просмотр статистики отправок (с кэшированием)
 
-🧑‍💼 Группа «Менеджеры» с особыми правами
+2️⃣ Install dependencies
 
-⚙️ Админ-панель Django
-
-🧾 Права доступа — пользователи видят только свои объекты
-
-⚙️ Установка и запуск проекта
-1️⃣ Клонировать проект
-git clone https://github.com/Ilonahg/course_work4.git
-cd course_work4
-
-2️⃣ Установить зависимости
 pip install -r requirements.txt
 
-3️⃣ Создать и заполнить .env (по примеру .env.example)
+
+3️⃣ Create and configure .env (based on .env.example)
+
 cp .env.example .env
 
-4️⃣ Применить миграции
+
+4️⃣ Apply migrations
+
 python manage.py migrate
 
-5️⃣ Создать суперпользователя
+
+5️⃣ Create a superuser
+
 python manage.py createsuperuser
 
-6️⃣ Запустить сервер разработки
+
+6️⃣ Start the development server
+
 python manage.py runserver
 
-7️⃣ Открыть сайт
 
+7️⃣ Open the website
 👉 http://127.0.0.1:8000/
 
-🧩 Технологии
+🧩 Technologies Used
 
 Python 3.11
 
@@ -53,55 +58,55 @@ Django 5.0+
 
 PostgreSQL
 
-HTML + базовый CSS
+HTML + basic CSS
 
-Flake8 (линтинг кода)
+Flake8 (code linting)
 
-🗂️ Структура проекта
-config/              # Основные настройки Django
-mailing/             # Приложение для рассылок
-users/               # Приложение пользователей
-templates/           # HTML-шаблоны
-requirements.txt     # Список зависимостей
-manage.py            # Основной скрипт Django
-README.md            # Документация проекта
-.env.example         # Пример файла окружения
+🗂️ Project Structure
+config/              # Django core settings
+mailing/             # Mailing app
+users/               # User management app
+templates/           # HTML templates
+requirements.txt     # Dependencies
+manage.py            # Django management script
+README.md            # Project documentation
+.env.example         # Environment variables template
 
-⚙️ Настройки окружения (.env.example)
-# Основные настройки
+⚙️ Environment Configuration (.env.example)
+# Core settings
 SECRET_KEY=your-secret-key
 DEBUG=True
 ALLOWED_HOSTS=127.0.0.1,localhost
 
-# Настройки базы данных (PostgreSQL)
+# PostgreSQL settings
 DB_NAME=mailing_db
 DB_USER=postgres
 DB_PASSWORD=12345
 DB_HOST=localhost
 DB_PORT=5432
 
-# Настройки почты (пример для Gmail)
+# Email settings (example: Gmail)
 EMAIL_HOST=smtp.gmail.com
 EMAIL_PORT=587
 EMAIL_HOST_USER=your_email@gmail.com
 EMAIL_HOST_PASSWORD=your_password
 EMAIL_USE_TLS=True
 
-👨‍💻 Автор
+To create the “Managers” group and assign permissions, run:
 
-Гогильчин Илона
-Курс Skypro · 2025
-📧 django20055@gmail.com
+python manage.py create_managers_group
 
-Для создания группы “Менеджеры” и назначения прав используйте команду:
-python manage.py create_managers_group!
+🧠 Caching
 
-🧠 Кэширование
+The project uses server-side caching for the newsletter statistics page.
 
-В проекте реализовано серверное кэширование для страницы со статистикой рассылок.
+The statistics page (/mailing/statistics/) is cached for 5 minutes (300 seconds).
 
-Статистика (/mailing/statistics/) кэшируется на 5 минут (300 секунд).
+Implemented using Django’s Cache API (cache.get() / cache.set()).
 
-Реализовано с помощью Django Cache API (cache.get() / cache.set()).
+This reduces database load when the page is refreshed frequently.
 
-Это снижает нагрузку на базу данных при частом обновлении страницы.
+👨‍💻 Author
+
+Ilona Hohilchyn
+Skypro Course · 2025
